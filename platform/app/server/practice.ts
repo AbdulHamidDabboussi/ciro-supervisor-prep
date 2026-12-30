@@ -174,10 +174,14 @@ export async function dashboard(db: Db, user: string, exam: { id: string; state:
   return { tallies: t, readiness: exam.state === 'live' ? readiness(t) : null, due: due!.n, examDate: target?.exam_date ?? null, mocks }
 }
 
+export const REPORTS_PER_DAY = 20
 export async function reportItem(db: Db, user: string, version: string, reason: string, note: string) {
   // Only something this person has actually been shown.
   const seen = await one<{ item_id: string }>(db, `select item_id from attempt where user_id=$1 and version_id=$2 limit 1`, [user, version])
   if (!seen) return false
+  const sent = await one<{ n: number; same: boolean | null }>(db, `select count(*)::int n, bool_or(version_id=$2 and state='open') same from report where user_id=$1 and created_at > now() - interval '1 day'`, [user, version])
+  if (sent!.same) return true // already in the queue
+  if (sent!.n >= REPORTS_PER_DAY) return false
   await db.query(`insert into report (user_id,item_id,version_id,reason,note) values ($1,$2,$3,$4,$5)`, [user, seen.item_id, version, reason, note.replaceAll('\0', '').slice(0, 2000)])
   return true
 }
@@ -191,7 +195,7 @@ export async function setExamDate(db: Db, user: string, exam: string, date: stri
         `update review r set due_at=least(r.due_at, now() + ($3::date - now()) / 3) from item i where i.id=r.item_id and r.user_id=$1 and i.exam_id=$2 and $3::date > now()`, [user, exam, date])
   })
 }
-export const validDate = (d: string) => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d)
+export const validDate = (d: string) => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d) && d > '2020' && d < '2100'
 
 /** Brings over drill history exported from the current site's localStorage. */
 export async function importProgress(db: Db, user: string, json: string) {
@@ -205,6 +209,7 @@ export async function importProgress(db: Db, user: string, json: string) {
   if (!drill || typeof drill !== 'object') return { ok: false as const, error: 'No practice history found in that text.' }
   const ids = Object.keys(drill).filter((k) => /^[\w-]{1,40}$/.test(k)).slice(0, 5000)
   const n = await db.tx(async (t) => {
+    await t.query(`select 1 from "user" where id=$1 for update`, [user]) // one import at a time
     const rows = (await t.query<{ id: string; v: string }>(
       // Only questions this person may open anyway: the text is theirs to edit, so it proves nothing.
       `select i.id, i.current_version::text v from item i join item_version iv on iv.id=i.current_version join exam e on e.id=i.exam_id

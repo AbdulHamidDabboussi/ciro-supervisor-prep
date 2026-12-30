@@ -85,7 +85,7 @@ function ReportForm({ version }: { version: string }) {
         </label>
         <p className="text-sm text-muted">Please do not repeat anything you saw on a real exam.</p>
         <button className="btn-quiet justify-self-start" disabled={f.state !== 'idle'}>Send report</button>
-        {f.data && !f.data.ok && <p role="alert" className="text-sm text-wrong">That did not send. Answer the question first, then report it.</p>}
+        {f.data && !f.data.ok && <p role="alert" className="text-sm text-wrong">That did not send. You may have reached today’s limit for reports.</p>}
       </f.Form>
     </details>
   )

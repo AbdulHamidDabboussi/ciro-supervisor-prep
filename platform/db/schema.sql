@@ -27,6 +27,9 @@ create table if not exists "rateLimit" (
   "id" text primary key, "key" text not null unique, "count" integer not null, "lastRequest" bigint not null
 );
 
+create table if not exists failed_sign_in (email text not null, at timestamptz not null default now());
+create index if not exists failed_sign_in_email on failed_sign_in(email, at);
+
 -- Content. Nothing here is specific to CIRO: an exam is a blueprint plus items.
 create table if not exists exam (
   id text primary key, name text not null, short text not null, body text not null,

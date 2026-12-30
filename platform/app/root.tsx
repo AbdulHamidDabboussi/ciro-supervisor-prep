@@ -5,6 +5,7 @@ import { DISCLAIMER, SITE } from './lib/site.ts'
 import { getUser, isAdmin } from './server/auth.ts'
 
 export const headers = () => ({
+  'content-security-policy': "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
   'x-frame-options': 'DENY',
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',

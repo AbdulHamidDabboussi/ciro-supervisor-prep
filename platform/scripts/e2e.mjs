@@ -96,9 +96,10 @@ const g = await guest.newPage()
 let blocked = false
 for (let i = 0; i < 12 && !blocked; i++) {
   await g.goto(`${BASE}/sign-in`); await g.getByLabel('Email').fill('someone@example.test'); await g.getByLabel(/Password/).fill('wrong password')
-  await g.getByRole('button', { name: 'Sign in' }).click(); blocked = /Too many tries/.test(await g.getByRole('alert').innerText())
+  await g.getByRole('button', { name: 'Sign in' }).click(); blocked = /Too many/.test(await g.getByRole('alert').innerText())
 }
 check(blocked, 'repeated wrong passwords are blocked')
+check((await guest.request.post(`${BASE}/api/auth/sign-in/email`, { data: { email: 'someone@example.test', password: 'x' }, headers: { origin: BASE } })).status() >= 400, 'the raw sign-in endpoint is closed')
 
 const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1, storageState: await ctx.storageState(), colorScheme: 'dark' })
 const p2 = await phone.newPage()

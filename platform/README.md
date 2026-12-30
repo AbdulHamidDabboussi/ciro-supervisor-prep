@@ -16,7 +16,7 @@ Checkout is a test page until Stripe keys are set. Confirmation and reset emails
 | `npm test` | Unit and database tests. Set `TEST_DATABASE_URL` to run them on a real Postgres server |
 | `npm run e2e` | Walks the whole product in a browser, against a running server |
 | `npm run audit` | How much of each bank can be answered from the shape of the options. Fails above 35% |
-| `npm run typecheck`, `npm run build`, `npm start` | Production needs `DATABASE_URL` and `BETTER_AUTH_SECRET` |
+| `npm run typecheck`, `npm run build`, `npm start` | Production needs `DATABASE_URL`, `BETTER_AUTH_SECRET`, `CLIENT_IP_HEADER` and a mail key |
 
 ## How it fits together
 

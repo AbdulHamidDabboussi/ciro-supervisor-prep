@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createOrder, fulfil, handleWebhook } from '../app/server/billing.ts'
 import { cleanQuote, importExam } from '../app/server/content.ts'
 import { type Db, migrate, one, openDb } from '../app/server/db.ts'
-import { pageOf, safeNext } from '../app/server/auth.ts'
+import { lockedOut, MAX_WRONG, pageOf, safeNext } from '../app/server/auth.ts'
 import { answerMock, getMock, mockQuestion, mockResult, PAPERS_PER_DAY, startMock, submitMock } from '../app/server/mock.ts'
 import { access, answerPractice, dashboard, getAttempt, getExam, importProgress, MISSED, nextQuestion, reportItem, setExamDate, validDate } from '../app/server/practice.ts'
 import { PRODUCTS } from '../app/lib/products.ts'
@@ -181,7 +181,23 @@ describe('regressions', () => {
     await setExamDate(db, u, RSE, day)
     const r = await one<{ due_at: Date }>(db, `select due_at from review where user_id=$1`, [u])
     expect((new Date(r!.due_at).getTime() - Date.now()) / 864e5).toBeLessThan(3.1)
-    expect(validDate('2027-02-31')).toBe(false)
+    expect(['2027-02-31', '0000-01-01', '2027-03-01'].map(validDate)).toEqual([false, false, true])
+  })
+  it('ten wrong passwords lock one account, not its neighbours', async () => {
+    for (let i = 0; i < MAX_WRONG; i++) await db.query(`insert into failed_sign_in (email) values ('a@example.test')`)
+    expect(await lockedOut(db, 'a@example.test')).toBe(true)
+    expect(await lockedOut(db, 'b@example.test')).toBe(false)
+  })
+  it('the same report twice is one report, and parallel imports add nothing extra', async () => {
+    const u = await person()
+    const ids = (await db.query<{ id: string }>(`select id from item where exam_id=$1 and free`, [RSE])).rows
+    const json = JSON.stringify({ drill: Object.fromEntries(ids.map((r) => [r.id, { seen: 1, lastCorrect: true }])) })
+    await Promise.all([1, 2, 3].map(() => importProgress(db, u, json)))
+    expect((await one<{ n: number }>(db, `select count(*)::int n from attempt where user_id=$1`, [u]))!.n).toBe(45)
+    const v = (await one<{ v: string }>(db, `select version_id::text v from attempt where user_id=$1 limit 1`, [u]))!.v
+    await reportItem(db, u, v, 'other', '')
+    await reportItem(db, u, v, 'other', '')
+    expect((await one<{ n: number }>(db, `select count(*)::int n from report where user_id=$1`, [u]))!.n).toBe(1)
   })
   it('a withdrawn question stops being served', async () => {
     const q = await one<{ id: string; exam_id: string }>(db, `select id, exam_id from item where exam_id=$1 and free limit 1`, [RSE])
@@ -194,7 +210,7 @@ describe('regressions', () => {
     expect(pageOf(new Request('http://x.test/pricing.data?_routes=a'))).toBe('/pricing')
     expect(pageOf(new Request('http://x.test/app/r/practice.data?section=2'))).toBe('/app/r/practice?section=2')
     expect(pageOf(new Request('http://x.test/_root.data'))).toBe('/')
-    expect(['//evil.test', '/\\evil.test', 'https://evil.test'].map(safeNext)).toEqual(['/app', '/app', '/app'])
+    expect(['//evil.test', '/\\evil.test', 'https://evil.test', '/\t/evil'].map(safeNext)).toEqual(['/app', '/app', '/app', '/app'])
   })
 })
 

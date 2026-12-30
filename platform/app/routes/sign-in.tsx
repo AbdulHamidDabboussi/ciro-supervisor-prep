@@ -1,7 +1,7 @@
 import { Form, Link, redirect, useNavigation } from 'react-router'
 import type { Route } from './+types/sign-in'
 import { title } from '../lib/site.ts'
-import { authPost, getUser, safeNext } from '../server/auth.ts'
+import { authPost, getUser, safeNext, signIn } from '../server/auth.ts'
 
 export const meta: Route.MetaFunction = () => [{ title: title('Sign in') }]
 export async function loader({ request }: Route.LoaderArgs) {
@@ -15,7 +15,7 @@ export async function action({ request }: Route.ActionArgs) {
   const password = String(f.get('password'))
   const { error, headers } = f.get('intent') === 'create'
     ? await authPost(request, 'sign-up/email', { email, password, name: email.split('@')[0] || 'learner', callbackURL: '/app' })
-    : await authPost(request, 'sign-in/email', { email, password })
+    : await signIn(request, email, password)
   if (error) return { error }
   return redirect(safeNext(String(f.get('next'))), { headers })
 }
