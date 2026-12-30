@@ -2,7 +2,7 @@
   "meta": {
     "batch": "length-repair-pilot-001",
     "drafted": "2026-12-30",
-    "note": "Pilot. 12 flagged items drawn at random (seed 42); 11 rewritten, SUP-E1-0143 rejected as not worth repairing (tests syllabus wording). NOT reviewed: do not merge without the gates.",
+    "note": "Pilot. 12 flagged items drawn at random (seed 42): 11 rewritten, 1 rejected (SUP-E1-0143, tests syllabus wording). Blind solve by an independent agent matched the key on 11 of 11 but found a second defensible option in SUP-E5-0008, so it is killed. 10 of 12 survive Gate 1. Gates 2 and 3 not run: do not merge.",
     "rejected": [
       "SUP-E1-0143"
     ]
@@ -77,8 +77,8 @@
         "GN-3900-20-001"
       ],
       "difficulty": "medium",
-      "status": "draft",
-      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+      "status": "killed",
+      "qa_note": "Killed at Gate 1: blind solver found option C (withdrawals plus an address change) also defensible, and the item has no source quote."
     },
     {
       "id": "SUP-E7-0005",
