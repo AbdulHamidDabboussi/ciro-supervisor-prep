@@ -1,0 +1,30 @@
+import { index, route, type RouteConfig } from '@react-router/dev/routes'
+
+export default [
+  index('routes/home.tsx'),
+  route('exams/:exam', 'routes/exam.tsx'),
+  route('exams/:exam/sample', 'routes/sample.tsx'),
+  route('pricing', 'routes/pricing.tsx'),
+  route('sign-in', 'routes/sign-in.tsx'),
+  route('reset-password', 'routes/reset-password.tsx'),
+  route('policies', 'routes/policies.tsx'),
+  route('sign-out', 'routes/sign-out.ts'),
+  route('app', 'routes/app.tsx'),
+  route('account', 'routes/account.tsx'),
+  route('account/export', 'routes/export.ts'),
+  route('app/:exam', 'routes/exam-layout.tsx', [
+    index('routes/dashboard.tsx'),
+    route('practice', 'routes/practice.tsx'),
+    route('guide/:section?', 'routes/guide.tsx'),
+    route('mock', 'routes/mock-start.tsx'),
+    route('mock/:id/result', 'routes/mock-result.tsx'),
+  ]),
+  route('app/:exam/mock/:id', 'routes/mock.tsx'),
+  route('checkout/test/:order', 'routes/test-checkout.tsx'),
+  route('webhooks/stripe', 'routes/stripe-webhook.ts'),
+  route('admin', 'routes/admin.tsx'),
+  route('api/auth/*', 'routes/auth-api.ts'),
+  route('report', 'routes/report.ts'),
+  route('healthz', 'routes/healthz.ts'),
+  route('sitemap.xml', 'routes/sitemap.ts'),
+] satisfies RouteConfig

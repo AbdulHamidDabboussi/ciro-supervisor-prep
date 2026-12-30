@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "batch": "length-repair-pilot-001",
+    "drafted": "2026-12-30",
+    "note": "Pilot. 12 flagged items drawn at random (seed 42); 11 rewritten, SUP-E1-0143 rejected as not worth repairing (tests syllabus wording). NOT reviewed: do not merge without the gates.",
+    "rejected": [
+      "SUP-E1-0143"
+    ]
+  },
+  "questions": [
+    {
+      "id": "SUP-E5-0117",
+      "element": 5,
+      "outcome": "5.5",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "stem": "Branch staff at Mossbank Securities debate whether a middle-aged client recovering from a serious illness can be a \"vulnerable client\" for temporary-hold purposes, since he is not elderly. Under the definition in Rule 3200, a vulnerable client means a client who:",
+      "options": {
+        "A": "Is over the age of 65 and has difficulty following routine account statements",
+        "B": "Has been formally declared incapable of managing property by a court",
+        "C": "Might have an illness that places the client at risk of financial exploitation",
+        "D": "Has granted a family member a power of attorney over the account"
+      },
+      "answer": "C",
+      "rationale": "The definition covers a client who might have an illness, impairment, disability or aging-process limitation that places the client at risk of financial exploitation. Illness alone can qualify and there is no age threshold. A formal declaration of incapacity is not required, because the definition turns on what the client might have. A power of attorney is an authorization, not a sign of vulnerability.",
+      "rule_refs": [
+        "IDPC 3201(3) \"vulnerable client\"",
+        "IDPC 3222(1)"
+      ],
+      "difficulty": "easy",
+      "status": "draft",
+      "source_quote": "\"means a client who might have an illness, impairment, disability or aging‐ process limitation that places the client at risk of financial exploitation.\" — idpc-rules.txt ~line 4406",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E2-0024",
+      "element": 2,
+      "outcome": "2.6",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "An Investment Representative resigned from Northgate Securities fourteen months ago, before CIRO could complete its review of his conduct while employed there. Can CIRO still investigate him under Rule 8100?",
+      "options": {
+        "A": "No; CIRO's jurisdiction over an individual ends on the date of resignation",
+        "B": "No, unless he is approved again with another Dealer Member within two years",
+        "C": "Yes, but only if CIRO first obtains a court order naming the individual",
+        "D": "Yes; he stays subject to Rule 8100 for six years after leaving that role"
+      },
+      "answer": "D",
+      "rationale": "Section 8107(1) keeps a Regulated Person subject to Rule 8100 for six years after they cease to hold the listed capacities, including employee of a Dealer Member. Resignation does not end jurisdiction, and neither re-approval nor a court order is a precondition.",
+      "rule_refs": [
+        "IDPC 8107(1)"
+      ],
+      "difficulty": "medium",
+      "status": "draft",
+      "source_quote": "\"A Regulated Person remains subject to Rule 8100 for six years following the date on which they cease to be:\" — idpc-rules.txt ~line 18099",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E5-0008",
+      "element": 5,
+      "outcome": "5.6",
+      "taxonomy": "Analyze",
+      "type": "standard",
+      "stem": "Which combination of account events is the strongest signal of possible unauthorized trading by an Approved Person?",
+      "options": {
+        "A": "Large deposits followed by purchases that match the client's stated objectives",
+        "B": "Heavy use of limit orders on thinly traded securities near the market close",
+        "C": "Regular withdrawals together with a change to the client's mailing address",
+        "D": "Excessive transaction transfers between accounts plus frequent cancellations"
+      },
+      "answer": "D",
+      "rationale": "The syllabus lists excessive transaction transfers and trade cancellations as indicators of possible unauthorized trading: trades the client never authorized get moved or cancelled. Suitable purchases, limit orders and ordinary withdrawals do not point to trading without authority.",
+      "rule_refs": [
+        "Syllabus 5.6",
+        "GN-3900-20-001"
+      ],
+      "difficulty": "medium",
+      "status": "draft",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E7-0005",
+      "element": 7,
+      "outcome": "7.1",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "A retail client of Dorset Investments instructs her advisor to sell 500 shares but only if she can receive at least $14.25 per share. Under UMIR definitions, this instruction creates a:",
+      "options": {
+        "A": "Market order, since the client wants the sale to be executed promptly",
+        "B": "Special Terms Order, since a condition is attached to the execution",
+        "C": "Limit order, since the sale has a specified minimum price",
+        "D": "Closing Price Order, since the client has set the sale price in advance"
+      },
+      "answer": "C",
+      "rationale": "UMIR 1.1 defines a limit order to include an order to sell at a specified minimum price, here $14.25. A market order carries no price condition. The Special Terms Order definition excludes conditions as to price. A Closing Price Order trades at the marketplace's closing price, not at a minimum the client sets.",
+      "source_quote": "“limit order” means an order to: (a)     buy a security or derivative to be executed at a specified maximum price; or (b)     sell a security or derivative to be executed at a specified minimum price.",
+      "source_file": "research/sources/rules/umir.txt",
+      "source_line": 1306,
+      "rule_refs": [
+        "UMIR 1.1 \"limit order\""
+      ],
+      "difficulty": "easy",
+      "status": "draft",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E8-0014",
+      "element": 8,
+      "outcome": "8.1",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "A Supervisor at Verdun Capital discovers that a Registered Representative has been discussing trade ideas with clients through a personal encrypted messaging app instead of the dealer's approved email and chat systems. Why is this 'off-channel' communication a supervisory problem under the IDPC framework?",
+      "options": {
+        "A": "The messages count as advertisements, so each one needed approval before it was sent",
+        "B": "The messages escape the dealer's review and its duty to retain correspondence",
+        "C": "The messages become a breach only once a client loses money on a recommendation",
+        "D": "The messages are allowed only if the Representative files a summary every month"
+      },
+      "answer": "B",
+      "rationale": "Subsection 3602(2) requires policies for the review and supervision of correspondence about the dealer's business, and 3602(6) requires the dealer to retain it. A personal app defeats both. One-to-one trade ideas are correspondence, not advertisements. The duty does not depend on a loss, and a monthly summary does not retain the correspondence itself.",
+      "rule_refs": [
+        "Syllabus 8.1",
+        "IDPC 3602(2)",
+        "IDPC 3602(6)"
+      ],
+      "difficulty": "medium",
+      "status": "draft",
+      "source_quote": "\"A Dealer Member must retain copies of all advertisements, sales literature and correspondence and all records of supervision for the period set out in section 3803.\" — idpc-rules.txt ~lines 5889-5890",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E6-0029",
+      "element": 6,
+      "outcome": "6.6",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "The official syllabus directs Supervisors to ensure Approved Persons educate clients about the changing nature of their own circumstances. According to the syllabus parameter for outcome 6.6, the fluid nature of a client's circumstances may impact which of the following?",
+      "options": {
+        "A": "Their investment time horizon, but not their objectives or their risk profile",
+        "B": "Their risk profile and finances, but not their investment knowledge",
+        "C": "The dealer's product shelf and the commission schedule for the account",
+        "D": "Their finances, knowledge, risk profile, needs, objectives and time horizon"
+      },
+      "answer": "D",
+      "rationale": "The 6.6 parameter says changing circumstances may affect finances, investment knowledge, risk profile, investment needs and objectives, and time horizon. Two of the wrong choices leave items out. The dealer's product shelf and commissions are not client circumstances.",
+      "rule_refs": [
+        "Syllabus 6.6",
+        "IDPC 3209(3)"
+      ],
+      "difficulty": "easy",
+      "status": "draft",
+      "source_quote": "\"Fluid nature of a client’s circumstances that may impact their: - Finances - Investment knowledge - Risk profile - Investment needs and objectives - Time horizon\" — syllabus-raw.txt ~line 1335",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E5-0017",
+      "element": 5,
+      "outcome": "5.4",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "Cloutier Direct, an order execution only division of an Investment Dealer, is updating its trade-review policies. Under section 3955, what specific risk must its policies and procedures relating to the review of client trading address?",
+      "options": {
+        "A": "The risk of unsuitable recommendations made by the division's own representatives",
+        "B": "The risk from the method of order entry and the absence of staff intermediation",
+        "C": "The risk that clients trade without reading the relationship disclosure document",
+        "D": "The risk of inaccurate suitability determinations for clients who trade heavily"
+      },
+      "answer": "B",
+      "rationale": "Subsection 3955(2) requires these policies to address the method of order entry and the absence of intermediation by employees. Order execution only accounts receive no recommendations and are exempt from suitability determinations, so the suitability risks do not apply. Reading the disclosure document is a disclosure matter, not the risk this rule names.",
+      "rule_refs": [
+        "IDPC 3955(2)",
+        "IDPC 3955(1)(iii)"
+      ],
+      "difficulty": "easy",
+      "status": "draft",
+      "source_quote": "\"policies and procedures relating to review of client trading must specifically address the risks associated with the method of order entry and the absence of intermediation by employees of the Dealer Member.\" — idpc-rules.txt ~line 8267",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E1-0135",
+      "element": 1,
+      "outcome": "1.16",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "A Registered Representative at Sedley Park Securities asks her dealer for written consent to settle a small client matter, and the dealer grants it. The branch administrator then asks whether anything further is required of the firm regarding that consent. Under IDPC subsection 3710(2), the Dealer Member must:",
+      "options": {
+        "A": "Send a copy of the consent to CIRO within ten business days",
+        "B": "Obtain a second consent from its Chief Compliance Officer",
+        "C": "Give the client a signed copy of the consent before settlement",
+        "D": "Keep a record of the consent under the record-keeping rules"
+      },
+      "answer": "D",
+      "rationale": "Subsection 3710(2) requires the Dealer Member to keep a record of the prior written consent in accordance with section 3803. The subsection does not call for filing with CIRO, a second approval, or delivery to the client.",
+      "rule_refs": [
+        "IDPC 3710(2)",
+        "IDPC 3710(1)"
+      ],
+      "difficulty": "easy",
+      "status": "draft",
+      "source_quote": "\"A Dealer Member must keep a record of the prior written consent in accordance with section 3803.\" — idpc-rules.txt ~line 6303",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E2-0012",
+      "element": 2,
+      "outcome": "2.2",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "Pinnacle Clearing Corp. acts solely as a carrying broker for accounts introduced by another Dealer Member and provides no advice on those accounts. How does the product due diligence obligation in section 3301 apply to those carried accounts?",
+      "options": {
+        "A": "It applies in full, because Pinnacle holds the client positions on its books",
+        "B": "It applies in part, covering only derivatives held in the carried accounts",
+        "C": "It does not apply, because the section exempts accounts at a carrying broker",
+        "D": "It applies until the introducing broker signs an indemnity taking on the duty"
+      },
+      "answer": "C",
+      "rationale": "Subsection 3303(1) exempts from section 3301 an account maintained at a Dealer Member who is a carrying broker for that account. The exemption covers the whole account, not only some products, and it comes from the rule, not from a private indemnity.",
+      "rule_refs": [
+        "IDPC 3303(1)"
+      ],
+      "difficulty": "medium",
+      "status": "draft",
+      "source_quote": "\"Section 3301 does not apply in respect to an account maintained at a Dealer Member who is a carrying broker for that account or who only provides trade execution, clearing, settlement or custody services\" — idpc-rules.txt ~line 5510",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E6-0138",
+      "element": 6,
+      "outcome": "6.5",
+      "taxonomy": "Understand",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "The compliance team at Thornquist Securities maps which know-your-client information-collection duties apply to the firm's order execution only division. With respect to clause 3202(1)(iii) and subsection 3209(4), section 3208 treats an order execution only account:",
+      "options": {
+        "A": "The same as an advisory account, so that both duties apply in full",
+        "B": "As exempt from the periodic review, with initial collection still required",
+        "C": "As exempt from both, like a direct electronic access account",
+        "D": "As exempt from both, once the client has signed an annual waiver"
+      },
+      "answer": "C",
+      "rationale": "Subsection 3208(1) exempts order execution only accounts, direct electronic access accounts, carrying-broker accounts and institutional client accounts from clause 3202(1)(iii) and subsection 3209(4). Both duties fall away, not just the review, and section 3208 sets no waiver condition.",
+      "rule_refs": [
+        "IDPC 3208(1)(i)",
+        "IDPC 3208(1)(ii)",
+        "IDPC 3208(1)(iii)"
+      ],
+      "difficulty": "easy",
+      "status": "draft",
+      "source_quote": "\"an account held by an institutional client.\" — idpc-rules.txt ~line 4543",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    },
+    {
+      "id": "SUP-E1-0142",
+      "element": 1,
+      "outcome": "1.22",
+      "taxonomy": "Apply",
+      "type": "standard",
+      "item_set_id": null,
+      "scenario": null,
+      "stem": "A licensed branch assistant at Perdue Lake Securities — an employee who is not an Approved Person — arranges, through her spouse's numbered company, to receive payments from a firm client for steering the client's affairs, reasoning that section 3115 'only binds Approved Persons, and the company is the one getting paid anyway.' Applying IDPC subsection 3115(1), her reasoning fails because the prohibition on personal financial dealings with clients:",
+      "options": {
+        "A": "Applies to unregistered staff only where the dealer's own policies say that it does",
+        "B": "Applies to payments received by a corporation only if the employee controls it",
+        "C": "Applies whenever a client later complains about how the arrangement was handled",
+        "D": "Applies to employees as well as Approved Persons, whether directly or indirectly"
+      },
+      "answer": "D",
+      "rationale": "Subsection 3115(1) says an employee or Approved Person must not, directly or indirectly, engage in personal financial dealings with clients. It reaches employees who are not Approved Persons, and the words 'directly or indirectly' defeat the use of a spouse's company. It does not depend on dealer policy, control of the company, or a complaint.",
+      "rule_refs": [
+        "IDPC 3115(1)"
+      ],
+      "difficulty": "hard",
+      "status": "draft",
+      "source_quote": "\"An employee or Approved Person of a Dealer Member must not, directly or indirectly, engage in any personal financial dealings with clients.\" — idpc-rules.txt ~line 3996",
+      "qa_note": "length-cue repair pilot; key fact unchanged; needs Gates 1-3"
+    }
+  ]
+}
